@@ -3,248 +3,491 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#2a2156">
-  <title>The Vault</title>
+  <meta name="theme-color" content="#1c1530">
+  <title>The Locked Room</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Fredoka:wght@500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="sky" aria-hidden="true"></div>
+<div class="stage" id="stage">
 
-  <!-- Sound toggle -->
+  <!-- =====================================================
+       SCENE 1 — THE LOCKED DOOR
+       ===================================================== -->
+  <section class="scene scene-door active" id="sceneDoor">
+    <svg class="scene-bg" viewBox="0 0 390 760" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="bricks" width="60" height="40" patternUnits="userSpaceOnUse">
+          <rect width="60" height="40" fill="#b9593e"/>
+          <rect x="4" y="4" width="22" height="4" rx="2" fill="#d67c5f" opacity=".55"/>
+          <rect x="34" y="24" width="20" height="4" rx="2" fill="#d67c5f" opacity=".55"/>
+          <path d="M0 20H60M0 40H60M0 0H60M30 0V20M0 20V40M60 20V40" stroke="#7a3322" stroke-width="3"/>
+        </pattern>
+        <radialGradient id="lampGlow" cx="50%" cy="30%" r="60%">
+          <stop offset="0" stop-color="#ffe7a1" stop-opacity=".7"/>
+          <stop offset="1" stop-color="#ffe7a1" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="wallShade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1c1530" stop-opacity=".75"/>
+          <stop offset=".35" stop-color="#1c1530" stop-opacity=".15"/>
+          <stop offset="1" stop-color="#1c1530" stop-opacity=".35"/>
+        </linearGradient>
+        <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6b4430"/>
+          <stop offset="1" stop-color="#3d261b"/>
+        </linearGradient>
+      </defs>
+      <rect width="390" height="610" fill="url(#bricks)"/>
+      <rect width="390" height="610" fill="url(#wallShade)"/>
+      <ellipse cx="195" cy="230" rx="230" ry="260" fill="url(#lampGlow)"/>
+      <!-- floor -->
+      <rect y="600" width="390" height="160" fill="url(#floorG)"/>
+      <g stroke="#2e1c13" stroke-width="3">
+        <line x1="0" y1="640" x2="390" y2="640"/><line x1="0" y1="690" x2="390" y2="690"/><line x1="0" y1="745" x2="390" y2="745"/>
+        <line x1="70" y1="600" x2="60" y2="640"/><line x1="250" y1="640" x2="240" y2="690"/><line x1="140" y1="690" x2="130" y2="745"/><line x1="330" y1="600" x2="325" y2="640"/>
+      </g>
+      <rect y="590" width="390" height="16" fill="#3b2518" stroke="#241a3b" stroke-width="4"/>
+      <!-- door frame -->
+      <rect x="83" y="168" width="224" height="436" rx="8" fill="#6b3f22" stroke="#241a3b" stroke-width="5"/>
+      <rect x="93" y="178" width="204" height="426" rx="4" fill="#4a2a16"/>
+      <!-- lamp -->
+      <g transform="translate(195 112)">
+        <rect x="-6" y="-14" width="12" height="20" rx="3" fill="#3d3353" stroke="#241a3b" stroke-width="4"/>
+        <circle cx="0" cy="22" r="14" fill="#fff2b3" stroke="#241a3b" stroke-width="4" class="bulb"/>
+        <path d="M-26 14 L26 14 L16 -6 L-16 -6Z" fill="#2f8f83" stroke="#241a3b" stroke-width="4" stroke-linejoin="round"/>
+      </g>
+      <!-- plant -->
+      <g transform="translate(36 520)">
+        <path d="M0 0 C-20 -30 -10 -60 6 -70 C4 -40 10 -20 6 0Z" fill="#3fb36b" stroke="#241a3b" stroke-width="4"/>
+        <path d="M10 0 C30 -26 34 -54 20 -76 C10 -50 6 -24 10 0Z" fill="#53cf80" stroke="#241a3b" stroke-width="4"/>
+        <path d="M4 0 C-8 -20 -28 -26 -36 -20 C-22 -14 -10 -6 4 0Z" fill="#2f9e5a" stroke="#241a3b" stroke-width="4"/>
+        <path d="M-18 0 H32 L26 72 H-12Z" fill="#e2724c" stroke="#241a3b" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="-22" y="-4" width="58" height="14" rx="4" fill="#f08a62" stroke="#241a3b" stroke-width="4"/>
+      </g>
+      <!-- door mat -->
+      <g transform="translate(120 612)">
+        <rect width="150" height="34" rx="8" fill="#d4913a" stroke="#241a3b" stroke-width="4"/>
+        <g stroke="#a8691f" stroke-width="4"><line x1="20" y1="8" x2="20" y2="26"/><line x1="40" y1="8" x2="40" y2="26"/><line x1="60" y1="8" x2="60" y2="26"/><line x1="90" y1="8" x2="90" y2="26"/><line x1="110" y1="8" x2="110" y2="26"/><line x1="130" y1="8" x2="130" y2="26"/></g>
+      </g>
+    </svg>
+
+    <!-- What you can see through the open doorway -->
+    <button class="doorway" id="doorway" aria-label="Walk into the room">
+      <svg viewBox="0 0 188 414" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="dwWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1f3d47"/><stop offset="1" stop-color="#3b6d78"/>
+          </linearGradient>
+          <radialGradient id="dwGlow" cx="50%" cy="45%" r="55%">
+            <stop offset="0" stop-color="#ffd98a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="188" height="414" fill="url(#dwWall)"/>
+        <rect y="300" width="188" height="114" fill="#6b4430"/>
+        <ellipse cx="94" cy="230" rx="120" ry="150" fill="url(#dwGlow)"/>
+        <line x1="94" y1="0" x2="94" y2="120" stroke="#241a3b" stroke-width="3"/>
+        <path d="M74 120 H114 L104 100 H84Z" fill="#e6a640" stroke="#241a3b" stroke-width="3"/>
+        <polygon points="80,122 108,122 160,280 28,280" fill="#ffe9a8" opacity=".25"/>
+        <rect x="26" y="278" width="136" height="12" rx="3" fill="#8a5428" stroke="#241a3b" stroke-width="3"/>
+        <rect x="36" y="290" width="10" height="70" fill="#6b3f1e" stroke="#241a3b" stroke-width="3"/>
+        <rect x="142" y="290" width="10" height="70" fill="#6b3f1e" stroke="#241a3b" stroke-width="3"/>
+        <rect x="96" y="258" width="50" height="22" rx="3" fill="#7a4a2b" stroke="#241a3b" stroke-width="3"/>
+        <rect x="50" y="262" width="8" height="16" fill="#f4ead2" stroke="#241a3b" stroke-width="2"/><circle cx="54" cy="257" r="3.5" fill="#ffb43a"/>
+      </svg>
+    </button>
+
+    <!-- The door itself -->
+    <div class="door-hinge-wrap">
+      <div class="door" id="door" role="button" aria-label="Door">
+        <svg viewBox="0 0 188 414" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="woodG" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#b86a31"/><stop offset=".5" stop-color="#cf8445"/><stop offset="1" stop-color="#b0632c"/>
+            </linearGradient>
+          </defs>
+          <rect x="2.5" y="2.5" width="183" height="411" rx="4" fill="url(#woodG)" stroke="#241a3b" stroke-width="5"/>
+          <rect x="22" y="26" width="144" height="150" rx="8" fill="#b0632c" stroke="#241a3b" stroke-width="4"/>
+          <rect x="22" y="200" width="144" height="190" rx="8" fill="#b0632c" stroke="#241a3b" stroke-width="4"/>
+          <g stroke="#9a5222" stroke-width="3" stroke-linecap="round" fill="none">
+            <path d="M40 60 q20 -8 40 0 t40 0"/><path d="M44 140 q24 -6 50 2"/>
+            <path d="M40 250 q30 -10 60 0 t40 -4"/><path d="M50 330 q20 8 50 0"/>
+          </g>
+          <!-- sign -->
+          <g transform="translate(94 84)">
+            <rect x="-52" y="-20" width="104" height="40" rx="8" fill="#f4ead2" stroke="#241a3b" stroke-width="4"/>
+            <text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-family="Lilita One, sans-serif" font-size="20" fill="#c0392b">PRIVATE</text>
+          </g>
+          <!-- hinges -->
+          <rect x="-2" y="40" width="14" height="34" rx="3" fill="#8d8aa3" stroke="#241a3b" stroke-width="3.5"/>
+          <rect x="-2" y="340" width="14" height="34" rx="3" fill="#8d8aa3" stroke="#241a3b" stroke-width="3.5"/>
+          <!-- handle -->
+          <g class="handle-plate">
+            <rect x="148" y="200" width="24" height="64" rx="10" fill="#ffc63a" stroke="#241a3b" stroke-width="4"/>
+            <circle cx="160" cy="248" r="4" fill="#241a3b"/>
+            <rect x="158" y="248" width="4" height="9" fill="#241a3b"/>
+          </g>
+          <g class="handle" id="doorHandle">
+            <rect x="128" y="212" width="42" height="12" rx="6" fill="#ffd96a" stroke="#241a3b" stroke-width="4"/>
+            <circle cx="160" cy="218" r="9" fill="#ffc63a" stroke="#241a3b" stroke-width="4"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Keypad mounted on the wall -->
+    <button class="wall-keypad" id="wallKeypad" aria-label="Open the keypad">
+      <svg viewBox="0 0 56 86" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="51" height="81" rx="8" fill="#9aa3bf" stroke="#241a3b" stroke-width="4"/>
+        <rect x="9" y="9" width="38" height="14" rx="3" fill="#10301e" stroke="#241a3b" stroke-width="3"/>
+        <g fill="#e9edf8" stroke="#241a3b" stroke-width="2">
+          <rect x="10" y="29" width="9" height="8" rx="2"/><rect x="23.5" y="29" width="9" height="8" rx="2"/><rect x="37" y="29" width="9" height="8" rx="2"/>
+          <rect x="10" y="41" width="9" height="8" rx="2"/><rect x="23.5" y="41" width="9" height="8" rx="2"/><rect x="37" y="41" width="9" height="8" rx="2"/>
+          <rect x="10" y="53" width="9" height="8" rx="2"/><rect x="23.5" y="53" width="9" height="8" rx="2"/><rect x="37" y="53" width="9" height="8" rx="2"/>
+          <rect x="10" y="65" width="9" height="8" rx="2" fill="#ff7a8c"/><rect x="23.5" y="65" width="9" height="8" rx="2"/><rect x="37" y="65" width="9" height="8" rx="2" fill="#7dea9a"/>
+        </g>
+        <circle class="kp-led" cx="28" cy="16" r="4.5" stroke="#241a3b" stroke-width="2"/>
+      </svg>
+    </button>
+  </section>
+
+
+  <!-- =====================================================
+       SCENE 2 — THE ROOM
+       ===================================================== -->
+  <section class="scene scene-room" id="sceneRoom">
+    <svg class="scene-bg" viewBox="0 0 390 760" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="paperStripes" width="34" height="40" patternUnits="userSpaceOnUse">
+          <rect width="34" height="40" fill="#3f6f7b"/>
+          <rect width="12" height="40" fill="#467a87"/>
+          <circle cx="23" cy="20" r="2.5" fill="#5d93a0"/>
+        </pattern>
+        <radialGradient id="roomGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#ffe3a0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#151040"/><stop offset="1" stop-color="#3c2d82"/>
+        </linearGradient>
+        <linearGradient id="roomFloor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7a4d33"/><stop offset="1" stop-color="#4a2d1e"/>
+        </linearGradient>
+      </defs>
+      <rect width="390" height="540" fill="url(#paperStripes)"/>
+      <!-- wainscot -->
+      <rect y="400" width="390" height="140" fill="#6d4027"/>
+      <g fill="#7f4d30" stroke="#241a3b" stroke-width="3">
+        <rect x="12" y="418" width="80" height="100" rx="4"/><rect x="108" y="418" width="80" height="100" rx="4"/>
+        <rect x="204" y="418" width="80" height="100" rx="4"/><rect x="300" y="418" width="80" height="100" rx="4"/>
+      </g>
+      <rect y="392" width="390" height="14" fill="#8a5634" stroke="#241a3b" stroke-width="4"/>
+      <!-- window -->
+      <g transform="translate(26 92)">
+        <rect width="116" height="150" rx="6" fill="url(#nightSky)" stroke="#241a3b" stroke-width="5"/>
+        <circle cx="78" cy="42" r="18" fill="#fff4c2"/>
+        <circle cx="86" cy="36" r="16" fill="#2a2068"/>
+        <g fill="#fff"><circle cx="24" cy="30" r="2"/><circle cx="40" cy="90" r="1.6"/><circle cx="90" cy="110" r="2"/><circle cx="20" cy="120" r="1.4"/></g>
+        <path d="M58 0 V150 M0 75 H116" stroke="#241a3b" stroke-width="5"/>
+        <path d="M-10 -6 H40 C30 40 26 110 10 160 H-10Z" fill="#c0392b" stroke="#241a3b" stroke-width="4"/>
+        <path d="M126 -6 H76 C86 40 90 110 106 160 H126Z" fill="#c0392b" stroke="#241a3b" stroke-width="4"/>
+        <rect x="-16" y="-14" width="148" height="12" rx="6" fill="#ffc63a" stroke="#241a3b" stroke-width="4"/>
+      </g>
+      <!-- tally marks scratched into the wall -->
+      <g stroke="#28505a" stroke-width="3.5" stroke-linecap="round" opacity=".9">
+        <path d="M168 312 v28 M176 312 v28 M184 312 v28 M192 312 v28 M162 336 l36 -20"/>
+        <path d="M210 312 v28 M218 312 v28 M226 312 v28 M234 312 v28 M204 336 l36 -20"/>
+        <path d="M250 312 v28 M258 312 v28"/>
+      </g>
+      <!-- hanging lamp -->
+      <line x1="140" y1="0" x2="140" y2="150" stroke="#241a3b" stroke-width="4"/>
+      <polygon points="114,190 166,190 252,470 24,470" fill="#ffe9a8" opacity=".2"/>
+      <ellipse cx="140" cy="420" rx="170" ry="160" fill="url(#roomGlow)"/>
+      <path d="M105 192 H175 L159 150 H121Z" fill="#2f8f83" stroke="#241a3b" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="140" cy="196" r="10" fill="#fff4c2" stroke="#241a3b" stroke-width="4" class="flicker"/>
+      <!-- floor -->
+      <rect y="536" width="390" height="224" fill="url(#roomFloor)"/>
+      <g stroke="#3a2216" stroke-width="3">
+        <line x1="0" y1="590" x2="390" y2="590"/><line x1="0" y1="660" x2="390" y2="660"/><line x1="0" y1="740" x2="390" y2="740"/>
+        <line x1="120" y1="536" x2="110" y2="590"/><line x1="300" y1="590" x2="290" y2="660"/><line x1="60" y1="660" x2="50" y2="740"/>
+      </g>
+      <rect y="530" width="390" height="12" fill="#3b2518" stroke="#241a3b" stroke-width="4"/>
+      <!-- rug -->
+      <ellipse cx="195" cy="690" rx="185" ry="42" fill="#8e2f4f" stroke="#241a3b" stroke-width="4"/>
+      <ellipse cx="195" cy="690" rx="150" ry="28" fill="none" stroke="#e0a43c" stroke-width="4" stroke-dasharray="10 8"/>
+      <!-- bookshelf -->
+      <g stroke="#241a3b" stroke-linejoin="round">
+        <rect x="258" y="186" width="122" height="362" rx="6" fill="#7a4520" stroke-width="5"/>
+        <rect x="270" y="198" width="98" height="338" fill="#3e2212" stroke-width="3"/>
+        <g stroke-width="2.5">
+          <rect x="274" y="232" width="10" height="48" fill="#c0392b"/><rect x="284" y="240" width="8" height="40" fill="#2f8f83"/>
+          <rect x="292" y="228" width="12" height="52" fill="#e2a72e"/><rect x="304" y="236" width="9" height="44" fill="#5b4bb7"/>
+          <rect x="322" y="238" width="11" height="42" fill="#3d7dd8"/><rect x="333" y="230" width="9" height="50" fill="#8e5a2b"/>
+          <rect x="342" y="244" width="10" height="36" fill="#d35480" transform="rotate(12 352 280)"/>
+          <rect x="274" y="318" width="12" height="44" fill="#8e5a2b"/><rect x="286" y="310" width="9" height="52" fill="#4fae5c"/>
+          <rect x="295" y="322" width="11" height="40" fill="#e2a72e"/><rect x="306" y="314" width="10" height="48" fill="#c0392b"/>
+          <rect x="316" y="320" width="8" height="42" fill="#5b4bb7"/>
+          <rect x="336" y="330" width="22" height="32" rx="4" fill="#b9c3dd"/>
+          <rect x="276" y="420" width="40" height="10" fill="#2f8f83"/><rect x="278" y="410" width="36" height="10" fill="#c0392b"/><rect x="274" y="430" width="44" height="14" fill="#e2a72e"/>
+          <rect x="324" y="398" width="10" height="46" fill="#3d7dd8"/><rect x="334" y="404" width="12" height="40" fill="#d35480"/><rect x="346" y="396" width="9" height="48" fill="#8e5a2b"/><rect x="355" y="408" width="9" height="36" fill="#4fae5c"/>
+          <rect x="278" y="482" width="40" height="44" rx="3" fill="#a06a3c"/><path d="M278 494 h40" fill="none"/>
+          <rect x="326" y="490" width="12" height="36" fill="#5b4bb7"/><rect x="338" y="484" width="12" height="42" fill="#c0392b"/><rect x="350" y="494" width="10" height="32" fill="#2f8f83"/>
+        </g>
+        <g fill="#8f5426" stroke-width="3">
+          <rect x="266" y="278" width="106" height="10"/><rect x="266" y="360" width="106" height="10"/>
+          <rect x="266" y="442" width="106" height="10"/><rect x="266" y="524" width="106" height="12"/>
+        </g>
+      </g>
+      <!-- table -->
+      <ellipse cx="133" cy="700" rx="125" ry="12" fill="#000" opacity=".3"/>
+      <g stroke="#241a3b" stroke-width="5" stroke-linejoin="round">
+        <rect x="70" y="510" width="16" height="130" rx="4" fill="#5e3416"/>
+        <rect x="190" y="510" width="16" height="130" rx="4" fill="#5e3416"/>
+        <rect x="24" y="520" width="20" height="178" rx="4" fill="#7a4520"/>
+        <rect x="222" y="520" width="20" height="178" rx="4" fill="#7a4520"/>
+        <polygon points="34,470 232,470 252,502 14,502" fill="#b5703a"/>
+        <rect x="14" y="502" width="238" height="24" rx="4" fill="#8f5426"/>
+      </g>
+      <!-- mug and candle -->
+      <g stroke="#241a3b" stroke-width="3.5" stroke-linejoin="round">
+        <path d="M56 462 q12 0 12 -9 q0 -9 -12 -8" fill="none"/>
+        <rect x="34" y="440" width="24" height="28" rx="4" fill="#f4ead2"/>
+        <rect x="38" y="450" width="16" height="6" fill="#c0392b" stroke="none"/>
+        <rect x="70" y="440" width="12" height="30" rx="2" fill="#f4ead2"/>
+        <path d="M76 440 v-6" stroke-width="2.5"/>
+      </g>
+      <path d="M76 418 q7 9 0 15 q-7 -6 0 -15z" fill="#ffb43a" stroke="#241a3b" stroke-width="2" class="flame"/>
+    </svg>
+
+    <!-- interactive things in the room -->
+    <button class="room-thing" id="clockBtn" aria-label="Wall clock" style="left:48.205%;top:10.526%;width:16.41%;height:8.421%">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="29" fill="#ffc63a" stroke="#241a3b" stroke-width="4"/>
+        <circle cx="32" cy="32" r="22" fill="#fffaf0" stroke="#241a3b" stroke-width="3"/>
+        <g stroke="#241a3b" stroke-width="2.5" stroke-linecap="round"><path d="M32 13v4M32 47v4M13 32h4M47 32h4"/></g>
+        <g class="clock-hands" stroke="#241a3b" stroke-linecap="round">
+          <path d="M32 32 L22 38" stroke-width="4"/>
+          <path d="M32 32 L38 15" stroke-width="3"/>
+        </g>
+        <circle cx="32" cy="32" r="3" fill="#c0392b"/>
+      </svg>
+    </button>
+
+    <button class="room-thing" id="calendarBtn" aria-label="Calendar" style="left:10.256%;top:34.474%;width:20.513%;height:11.842%">
+      <svg viewBox="0 0 80 90" aria-hidden="true">
+        <circle cx="40" cy="6" r="4" fill="#241a3b"/>
+        <rect x="4" y="10" width="72" height="76" rx="6" fill="#fffaf0" stroke="#241a3b" stroke-width="4"/>
+        <rect x="4" y="10" width="72" height="18" rx="6" fill="#c0392b" stroke="#241a3b" stroke-width="4"/>
+        <text x="40" y="20" text-anchor="middle" dominant-baseline="central" font-family="Lilita One, sans-serif" font-size="11" fill="#fff">OCT</text>
+        <g fill="#9aa1b8">
+          <rect x="12" y="36" width="8" height="7" rx="1"/><rect x="24" y="36" width="8" height="7" rx="1"/><rect x="36" y="36" width="8" height="7" rx="1"/><rect x="48" y="36" width="8" height="7" rx="1"/><rect x="60" y="36" width="8" height="7" rx="1"/>
+          <rect x="12" y="48" width="8" height="7" rx="1"/><rect x="24" y="48" width="8" height="7" rx="1"/><rect x="36" y="48" width="8" height="7" rx="1"/><rect x="48" y="48" width="8" height="7" rx="1"/><rect x="60" y="48" width="8" height="7" rx="1"/>
+          <rect x="12" y="60" width="8" height="7" rx="1"/><rect x="24" y="60" width="8" height="7" rx="1"/><rect x="36" y="60" width="8" height="7" rx="1"/><rect x="48" y="60" width="8" height="7" rx="1"/><rect x="60" y="60" width="8" height="7" rx="1"/>
+          <rect x="12" y="72" width="8" height="7" rx="1"/><rect x="24" y="72" width="8" height="7" rx="1"/>
+        </g>
+        <circle cx="40" cy="63.5" r="8" fill="none" stroke="#c0392b" stroke-width="3"/>
+      </svg>
+    </button>
+
+    <button class="room-thing" id="binBtn" aria-label="Waste basket" style="left:24.615%;top:73.684%;width:13.846%;height:9.211%">
+      <svg viewBox="0 0 54 70" aria-hidden="true">
+        <circle cx="18" cy="14" r="10" fill="#f7e4b6" stroke="#241a3b" stroke-width="3"/>
+        <path d="M12 10 l6 4 l4 -6 M14 18 l6 -2" stroke="#c9a265" stroke-width="2" fill="none"/>
+        <circle cx="34" cy="12" r="8" fill="#efe6cf" stroke="#241a3b" stroke-width="3"/>
+        <path d="M4 18 H50 L44 66 H10Z" fill="#6e7da6" stroke="#241a3b" stroke-width="4" stroke-linejoin="round"/>
+        <g stroke="#4d5a80" stroke-width="3"><path d="M17 26 l2 34 M27 26 v34 M37 26 l-2 34"/></g>
+      </svg>
+    </button>
+
+    <button class="room-thing" id="shelfBtn" aria-label="Bookshelf" style="left:66.154%;top:24.474%;width:31.282%;height:47.632%"></button>
+
+    <button class="room-coin" id="roomCoin" aria-label="Something shiny on the floor" style="left:77.436%;top:77.368%;width:8.205%;height:4.211%">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <ellipse cx="16" cy="18" rx="12" ry="7" fill="#e7a21d" stroke="#241a3b" stroke-width="3"/>
+        <ellipse cx="16" cy="16" rx="12" ry="7" fill="#ffd54d" stroke="#241a3b" stroke-width="3"/>
+        <ellipse cx="16" cy="16" rx="7" ry="3.6" fill="none" stroke="#e7a21d" stroke-width="2"/>
+      </svg>
+    </button>
+
+    <!-- Briefcase on the table -->
+    <button class="room-thing room-case" id="roomCase" aria-label="Briefcase" style="left:24.615%;top:50.526%;width:35.897%;height:12.237%">
+      <svg viewBox="0 0 180 120" aria-hidden="true">
+        <ellipse cx="90" cy="114" rx="86" ry="6" fill="#000" opacity=".3"/>
+        <polygon points="22,40 158,40 174,76 6,76" fill="#8a5430" stroke="#241a3b" stroke-width="4" stroke-linejoin="round"/>
+        <polygon points="30,46 150,46 160,70 20,70" fill="none" stroke="#e2b77c" stroke-width="2" stroke-dasharray="5 4"/>
+        <rect x="6" y="76" width="168" height="34" rx="5" fill="#6a3d22" stroke="#241a3b" stroke-width="4"/>
+        <path d="M70 78 V60 Q90 46 110 60 V78" fill="none" stroke="#241a3b" stroke-width="10" stroke-linecap="round"/>
+        <path d="M70 78 V60 Q90 46 110 60 V78" fill="none" stroke="#4a2a16" stroke-width="4" stroke-linecap="round"/>
+        <rect x="20" y="82" width="22" height="16" rx="3" fill="#ffc63a" stroke="#241a3b" stroke-width="3"/>
+        <rect x="138" y="82" width="22" height="16" rx="3" fill="#ffc63a" stroke="#241a3b" stroke-width="3"/>
+        <g fill="#e8e3d0" stroke="#241a3b" stroke-width="2"><rect x="72" y="84" width="10" height="14" rx="2"/><rect x="85" y="84" width="10" height="14" rx="2"/><rect x="98" y="84" width="10" height="14" rx="2"/></g>
+      </svg>
+    </button>
+  </section>
+
+  <!-- =====================================================
+       HUD
+       ===================================================== -->
+  <header class="hud-title"><h1 id="sceneTitle">THE LOCKED DOOR</h1></header>
+  <div class="inventory" id="inventory"></div>
+  <div class="hint" id="hint" aria-live="polite"></div>
+
   <button id="muteBtn" class="mute-btn" aria-label="Toggle sound">
     <svg viewBox="0 0 48 48" aria-hidden="true">
       <path d="M8 18h8l11-9v30l-11-9H8z" fill="#ffd23f" stroke="#241a3b" stroke-width="4" stroke-linejoin="round"/>
-      <g class="waves" fill="none" stroke="#241a3b" stroke-width="4" stroke-linecap="round">
-        <path d="M33 18c3 3 3 9 0 12"/>
-        <path d="M38 13c6 6 6 16 0 22"/>
-      </g>
-      <g class="cross" fill="none" stroke="#ff5470" stroke-width="5" stroke-linecap="round">
-        <path d="M33 18l10 12M43 18L33 30"/>
-      </g>
+      <g class="waves" fill="none" stroke="#241a3b" stroke-width="4" stroke-linecap="round"><path d="M33 18c3 3 3 9 0 12"/><path d="M38 13c6 6 6 16 0 22"/></g>
+      <g class="cross" fill="none" stroke="#ff5470" stroke-width="5" stroke-linecap="round"><path d="M33 18l10 12M43 18L33 30"/></g>
     </svg>
   </button>
 
-  <header class="title">
-    <h1>THE VAULT</h1>
-    <p id="hint">Spin the dial &bull; Set each digit &bull; Crack the code</p>
-  </header>
+  <!-- =====================================================
+       CLOSE-UP: KEYPAD
+       ===================================================== -->
+  <div class="overlay" id="keypadView" aria-hidden="true">
+    <div class="keypad-device" id="keypadDevice">
+      <div class="kp-top"><span class="kp-brand">SECURE&middot;LOCK</span><span class="kp-light" id="kpLight"></span></div>
+      <div class="kp-screen" id="kpScreen"></div>
+      <div class="kp-keys" id="kpKeys">
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <button data-k="C" class="k-clear" aria-label="Clear">C</button>
+        <button data-k="0">0</button>
+        <button data-k="OK" class="k-ok" aria-label="Enter">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6" fill="none" stroke="#241a3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <p class="overlay-tip">Tap outside to step back</p>
+  </div>
 
-  <main class="stage">
-    <div class="vault" id="vault">
-      <div class="vault-body">
-        <!-- Hinges -->
-        <span class="hinge h1"></span>
-        <span class="hinge h2"></span>
+  <!-- =====================================================
+       CLOSE-UP: BOOKSHELF
+       ===================================================== -->
+  <div class="overlay" id="shelfView" aria-hidden="true">
+    <div class="shelf-unit" id="shelfUnit"></div>
+    <p class="overlay-tip">Tap outside to step back</p>
+  </div>
 
-        <!-- Inside of the vault -->
-        <div class="interior" id="interior">
-          <svg class="interior-art" viewBox="0 0 300 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <!-- =====================================================
+       CLOSE-UP: CRUMPLED PAPER (from the bin)
+       ===================================================== -->
+  <div class="overlay" id="binView" aria-hidden="true">
+    <div class="crumple">
+      <p id="diaryText"></p>
+    </div>
+    <p class="overlay-tip">Tap outside to throw it back</p>
+  </div>
+
+  <!-- =====================================================
+       CLOSE-UP: NOTE (riddle)
+       ===================================================== -->
+  <div class="overlay" id="noteView" aria-hidden="true">
+    <div class="note-paper" id="notePaper">
+      <span class="tape"></span>
+      <h2 id="riddleTitle"></h2>
+      <p id="riddleText"></p>
+      <p class="sign" id="riddleSign"></p>
+    </div>
+    <p class="overlay-tip">Tap outside to put it away</p>
+  </div>
+
+  <!-- =====================================================
+       CLOSE-UP: BRIEFCASE
+       ===================================================== -->
+  <div class="overlay" id="caseView" aria-hidden="true">
+    <div class="case" id="case">
+      <div class="case-inside">
+        <svg viewBox="0 0 340 200" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="velvet" cx="50%" cy="40%" r="70%">
+              <stop offset="0" stop-color="#b8264f"/><stop offset="1" stop-color="#6e1030"/>
+            </radialGradient>
+          </defs>
+          <rect x="2.5" y="2.5" width="335" height="195" rx="16" fill="#3a2214" stroke="#241a3b" stroke-width="5"/>
+          <rect x="14" y="14" width="312" height="172" rx="10" fill="url(#velvet)" stroke="#241a3b" stroke-width="3"/>
+          <rect x="106" y="34" width="128" height="132" rx="12" fill="#4d0a22"/>
+        </svg>
+        <button class="case-ticket" id="caseTicket" aria-label="Scratch ticket">
+          <svg viewBox="0 0 110 130" aria-hidden="true">
+            <rect x="3" y="3" width="104" height="124" rx="8" fill="#ffd23f" stroke="#241a3b" stroke-width="5"/>
+            <rect x="10" y="10" width="90" height="22" rx="4" fill="#ff5ea8" stroke="#241a3b" stroke-width="3"/>
+            <text x="55" y="22" text-anchor="middle" dominant-baseline="central" font-family="Lilita One, sans-serif" font-size="13" fill="#fff">LUCKY VAULT</text>
+            <rect x="16" y="42" width="78" height="58" rx="6" fill="#b9c0cf" stroke="#241a3b" stroke-width="3"/>
+            <g fill="#e6e9f0"><circle cx="30" cy="56" r="2"/><circle cx="72" cy="62" r="2"/><circle cx="48" cy="86" r="2"/><circle cx="84" cy="88" r="1.6"/></g>
+            <text x="55" y="72" text-anchor="middle" dominant-baseline="central" font-family="Lilita One, sans-serif" font-size="11" fill="#7c8497">SCRATCH</text>
+            <path d="M20 114 h70" stroke="#c98a1c" stroke-width="3" stroke-dasharray="4 3"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="lid" id="lid">
+        <div class="lid-face lid-top">
+          <svg viewBox="0 0 340 200" preserveAspectRatio="none" aria-hidden="true">
             <defs>
-              <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#2f2560"/>
-                <stop offset="1" stop-color="#1a1436"/>
-              </linearGradient>
-              <radialGradient id="glowG" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="#fff1b0" stop-opacity=".75"/>
-                <stop offset=".5" stop-color="#ffd76a" stop-opacity=".25"/>
-                <stop offset="1" stop-color="#ffd76a" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#fff09a"/>
-                <stop offset="1" stop-color="#f2a71b"/>
+              <linearGradient id="leather" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#9a5d34"/><stop offset="1" stop-color="#7a4527"/>
               </linearGradient>
             </defs>
-            <rect width="300" height="330" fill="url(#wallG)"/>
-            <polygon points="0,0 300,0 270,30 30,30" fill="#120d28"/>
-            <polygon points="0,0 30,30 30,300 0,330" fill="#17112f"/>
-            <polygon points="300,0 270,30 270,300 300,330" fill="#17112f"/>
-            <polygon points="0,330 30,300 270,300 300,330" fill="#3d3070"/>
-            <!-- wall panel lines -->
-            <g stroke="#3b3074" stroke-width="3">
-              <line x1="110" y1="30" x2="110" y2="300"/>
-              <line x1="190" y1="30" x2="190" y2="300"/>
+            <rect x="2.5" y="2.5" width="335" height="195" rx="16" fill="url(#leather)" stroke="#241a3b" stroke-width="5"/>
+            <rect x="16" y="16" width="308" height="168" rx="10" fill="none" stroke="#e7c08a" stroke-width="3" stroke-dasharray="8 6"/>
+            <g fill="#ffc63a" stroke="#241a3b" stroke-width="4">
+              <path d="M3 30 V14 Q3 3 14 3 H30 V12 H12 V30Z"/>
+              <path d="M337 30 V14 Q337 3 326 3 H310 V12 H328 V30Z"/>
             </g>
-            <circle cx="150" cy="120" r="115" fill="url(#glowG)" class="glow-pulse"/>
-            <!-- shelf -->
-            <rect x="30" y="176" width="240" height="14" rx="3" fill="#c07a3a" stroke="#241a3b" stroke-width="4"/>
-            <rect x="34" y="190" width="232" height="6" fill="#6b3d1b"/>
-            <path d="M52 196 l10 14 M248 196 l-10 14" stroke="#241a3b" stroke-width="5" stroke-linecap="round"/>
-            <!-- gem on shelf left -->
-            <g transform="translate(62 150)">
-              <polygon points="0,10 10,0 26,0 36,10 18,28" fill="#4fe0ff" stroke="#241a3b" stroke-width="3.5" stroke-linejoin="round"/>
-              <polygon points="10,0 18,10 26,0" fill="#b8f6ff"/>
-              <line x1="0" y1="10" x2="36" y2="10" stroke="#241a3b" stroke-width="2.5"/>
+            <g transform="translate(170 86) rotate(-8)">
+              <rect x="-72" y="-22" width="144" height="44" rx="6" fill="none" stroke="#d7263d" stroke-width="5"/>
+              <text x="0" y="2" text-anchor="middle" dominant-baseline="central" font-family="Lilita One, sans-serif" font-size="26" fill="#d7263d">TOP SECRET</text>
             </g>
-            <!-- potion on shelf right -->
-            <g transform="translate(222 134)">
-              <rect x="8" y="0" width="12" height="10" fill="#c07a3a" stroke="#241a3b" stroke-width="3"/>
-              <path d="M8 10 v6 q-10 6 -10 16 q0 12 16 12 q16 0 16 -12 q0 -10 -10 -16 v-6z" fill="#ff5ea8" stroke="#241a3b" stroke-width="3.5" stroke-linejoin="round"/>
-              <circle cx="7" cy="30" r="3" fill="#ffd0e6"/>
-            </g>
-            <!-- gold bars -->
-            <g stroke="#241a3b" stroke-width="3.5" stroke-linejoin="round">
-              <polygon points="40,298 96,298 88,278 48,278" fill="url(#goldG)"/>
-              <polygon points="98,298 154,298 146,278 106,278" fill="url(#goldG)"/>
-              <polygon points="68,278 124,278 116,258 76,258" fill="url(#goldG)"/>
-            </g>
-            <g fill="#fff8c9" opacity=".9">
-              <rect x="54" y="282" width="10" height="4" rx="2"/>
-              <rect x="112" y="282" width="10" height="4" rx="2"/>
-              <rect x="82" y="262" width="10" height="4" rx="2"/>
-            </g>
-            <!-- coin stacks -->
-            <g stroke="#241a3b" stroke-width="3">
-              <g fill="#ffc63a">
-                <rect x="186" y="270" width="36" height="28" rx="4"/>
-                <ellipse cx="204" cy="270" rx="18" ry="6" fill="#ffe27a"/>
-                <rect x="226" y="256" width="36" height="42" rx="4"/>
-                <ellipse cx="244" cy="256" rx="18" ry="6" fill="#ffe27a"/>
-              </g>
-              <g fill="none" stroke-width="2">
-                <line x1="186" y1="280" x2="222" y2="280"/><line x1="186" y1="289" x2="222" y2="289"/>
-                <line x1="226" y1="266" x2="262" y2="266"/><line x1="226" y1="276" x2="262" y2="276"/><line x1="226" y1="287" x2="262" y2="287"/>
-              </g>
-              <ellipse cx="170" cy="294" rx="12" ry="5" fill="#ffd54d"/>
-            </g>
+            <path d="M120 198 V176 Q170 146 220 176 V198" fill="none" stroke="#241a3b" stroke-width="16" stroke-linecap="round"/>
+            <path d="M120 198 V176 Q170 146 220 176 V198" fill="none" stroke="#4a2a16" stroke-width="7" stroke-linecap="round"/>
           </svg>
-
-          <!-- The note -->
-          <button class="note" id="note" aria-label="Pick up the note">
-            <svg viewBox="0 0 140 96" aria-hidden="true">
-              <ellipse cx="70" cy="88" rx="52" ry="6" fill="#000" opacity=".35"/>
-              <rect x="22" y="16" width="96" height="60" rx="4" fill="#f7e4b6" stroke="#241a3b" stroke-width="4"/>
-              <g stroke="#c9a265" stroke-width="3" stroke-linecap="round">
-                <line x1="34" y1="30" x2="58" y2="30"/>
-                <line x1="34" y1="42" x2="54" y2="42"/>
-                <line x1="34" y1="54" x2="58" y2="54"/>
-                <line x1="84" y1="30" x2="106" y2="30"/>
-                <line x1="86" y1="42" x2="106" y2="42"/>
-                <line x1="84" y1="54" x2="104" y2="54"/>
-                <line x1="34" y1="66" x2="106" y2="66"/>
-              </g>
-              <rect x="8" y="10" width="20" height="72" rx="10" fill="#e9c785" stroke="#241a3b" stroke-width="4"/>
-              <rect x="112" y="10" width="20" height="72" rx="10" fill="#e9c785" stroke="#241a3b" stroke-width="4"/>
-              <rect x="64" y="14" width="12" height="64" fill="#e2384f" stroke="#241a3b" stroke-width="3"/>
-              <circle cx="70" cy="46" r="14" fill="#c81e3a" stroke="#241a3b" stroke-width="4"/>
-              <path d="M70 37 l3 6 6 1 -4.5 4 1 6 -5.5 -3 -5.5 3 1 -6 -4.5 -4 6 -1z" fill="#ff8a9b"/>
-            </svg>
-          </button>
         </div>
-
-        <!-- The door -->
-        <div class="door" id="door">
-          <div class="door-face door-front">
-            <span class="rivet r1"></span><span class="rivet r2"></span>
-            <span class="rivet r3"></span><span class="rivet r4"></span>
-
-            <div class="display" id="display" aria-live="polite"></div>
-
-            <div class="dial-wrap">
-              <svg class="dial-pointer" viewBox="0 0 40 30" aria-hidden="true">
-                <path d="M4 4 H36 L20 26 Z" fill="#ff5470" stroke="#241a3b" stroke-width="4" stroke-linejoin="round"/>
-              </svg>
-              <div class="dial" id="dial" role="slider" aria-label="Combination dial" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0">
-                <svg viewBox="-100 -100 200 200" aria-hidden="true">
-                  <defs>
-                    <radialGradient id="faceG" cx="40%" cy="35%" r="75%">
-                      <stop offset="0" stop-color="#ffffff"/>
-                      <stop offset=".6" stop-color="#e3e8f5"/>
-                      <stop offset="1" stop-color="#b8c2dc"/>
-                    </radialGradient>
-                    <radialGradient id="knobG" cx="35%" cy="30%" r="80%">
-                      <stop offset="0" stop-color="#ffe47a"/>
-                      <stop offset="1" stop-color="#f29a1d"/>
-                    </radialGradient>
-                  </defs>
-                  <!-- knurled ring -->
-                  <circle r="96" fill="#6d7898" stroke="#241a3b" stroke-width="5"/>
-                  <circle r="90" fill="none" stroke="#4a5476" stroke-width="7" stroke-dasharray="4 4"/>
-                  <!-- face -->
-                  <circle r="82" fill="url(#faceG)" stroke="#241a3b" stroke-width="5"/>
-                  <circle r="74" fill="none" stroke="#241a3b" stroke-width="7" stroke-dasharray="1.6 7.7" opacity=".75"/>
-                  <g id="dialNums"></g>
-                  <!-- knob -->
-                  <circle r="31" fill="url(#knobG)" stroke="#241a3b" stroke-width="5"/>
-                  <g stroke="#b9700f" stroke-width="4" stroke-linecap="round">
-                    <line x1="-13" y1="-8" x2="-13" y2="8"/>
-                    <line x1="0" y1="-12" x2="0" y2="12"/>
-                    <line x1="13" y1="-8" x2="13" y2="8"/>
-                  </g>
-                  <ellipse cx="-11" cy="-17" rx="9" ry="5" fill="#fff" opacity=".7" transform="rotate(-30 -11 -17)"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <div class="door-face door-back">
-            <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <g stroke="#241a3b" stroke-width="4">
-                <rect x="96" y="56" width="104" height="14" rx="6" fill="#c9d2e8"/>
-                <rect x="96" y="150" width="104" height="14" rx="6" fill="#c9d2e8"/>
-                <rect x="94" y="64" width="12" height="94" rx="5" fill="#9aa6c4"/>
-              </g>
-              <g transform="translate(92 110)">
-                <circle r="40" fill="none" stroke="#3d4868" stroke-width="16" stroke-dasharray="9 7"/>
-                <circle r="34" fill="#8a97ba" stroke="#241a3b" stroke-width="4"/>
-                <circle r="10" fill="#ffd23f" stroke="#241a3b" stroke-width="4"/>
-              </g>
-              <g transform="translate(46 54)">
-                <circle r="20" fill="none" stroke="#3d4868" stroke-width="10" stroke-dasharray="6 5"/>
-                <circle r="16" fill="#a6b1cf" stroke="#241a3b" stroke-width="4"/>
-                <circle r="5" fill="#241a3b"/>
-              </g>
-            </svg>
-          </div>
+        <div class="lid-face lid-under">
+          <svg viewBox="0 0 340 200" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="335" height="195" rx="16" fill="#5a3420" stroke="#241a3b" stroke-width="5"/>
+            <rect x="14" y="14" width="312" height="172" rx="10" fill="#7e1739" stroke="#241a3b" stroke-width="3"/>
+            <rect x="60" y="40" width="220" height="80" rx="8" fill="#94204a" stroke="#241a3b" stroke-width="3"/>
+            <path d="M60 80 H280" stroke="#5e0f2c" stroke-width="3"/>
+          </svg>
         </div>
       </div>
-      <div class="feet"><span></span><span></span></div>
-    </div>
 
-    <div class="controls" id="controls">
-      <button class="btn btn-del" id="delBtn" aria-label="Delete last digit">
-        <svg viewBox="0 0 48 36" aria-hidden="true">
-          <path d="M16 4h26a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H16L3 18z" fill="#fff" stroke="#241a3b" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M24 12l12 12M36 12L24 24" stroke="#241a3b" stroke-width="4" stroke-linecap="round"/>
-        </svg>
-      </button>
-      <button class="btn btn-set" id="setBtn">SET <span class="cur" id="curDigit">0</span></button>
-      <button class="btn btn-unlock" id="unlockBtn">
-        <svg class="wheel" id="wheel" viewBox="-30 -30 60 60" aria-hidden="true">
-          <g stroke="#241a3b" stroke-width="4" stroke-linecap="round">
-            <line x1="0" y1="-24" x2="0" y2="24"/>
-            <line x1="-21" y1="-12" x2="21" y2="12"/>
-            <line x1="-21" y1="12" x2="21" y2="-12"/>
-          </g>
-          <circle r="20" fill="none" stroke="#241a3b" stroke-width="9"/>
-          <circle r="20" fill="none" stroke="#e9eefb" stroke-width="3"/>
-          <circle r="7" fill="#ffd23f" stroke="#241a3b" stroke-width="3.5"/>
-        </svg>
-        <span>UNLOCK</span>
-      </button>
-    </div>
-
-    <p class="open-msg" id="openMsg">Something is inside&hellip; tap the note!</p>
-  </main>
-
-  <!-- Note modal -->
-  <div class="modal" id="modal" aria-hidden="true">
-    <div class="scroll">
-      <span class="roll top"></span>
-      <div class="paper">
-        <p class="paper-top">You found a secret symbol</p>
-        <div class="symbol" id="symbol"></div>
-        <p class="paper-bottom">Remember it &mdash; you will need it!</p>
+      <div class="case-front">
+        <button class="latch" id="latchL" aria-label="Left latch"><span class="latch-flap"></span></button>
+        <div class="wheels" id="wheels"></div>
+        <button class="latch" id="latchR" aria-label="Right latch"><span class="latch-flap"></span></button>
       </div>
-      <span class="roll bottom"></span>
-      <button class="btn btn-close" id="closeModal">GOT IT!</button>
     </div>
+    <p class="overlay-tip">Tap outside to step back</p>
+  </div>
+
+  <!-- =====================================================
+       CLOSE-UP: SCRATCH TICKET
+       ===================================================== -->
+  <div class="overlay" id="ticketView" aria-hidden="true">
+    <div class="ticket" id="ticket">
+      <div class="t-head">&#9733; LUCKY VAULT &#9733;</div>
+      <div class="t-sub">Instant scratch ticket &middot; No. 004173</div>
+      <div class="scratch-area" id="scratchArea">
+        <div class="scratch-prize"><span id="symbol"></span></div>
+        <canvas id="scratchCanvas"></canvas>
+        <div class="coin-cursor" id="coinCursor">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="17" fill="#ffd54d" stroke="#241a3b" stroke-width="3.5"/>
+            <circle cx="20" cy="20" r="11" fill="none" stroke="#e7a21d" stroke-width="2.5"/>
+            <path d="M20 13 l2 5 5 .5 -4 3.5 1.2 5 -4.2 -2.6 -4.2 2.6 1.2 -5 -4 -3.5 5 -.5z" fill="#e7a21d"/>
+          </svg>
+        </div>
+      </div>
+      <div class="t-foot">Match 3 to win &middot; Void if tampered &middot; Series 7-B</div>
+    </div>
+    <p class="overlay-tip">Tap outside to put it down</p>
   </div>
 
   <div class="fx" id="fx" aria-hidden="true"></div>
+</div>
 
-  <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
