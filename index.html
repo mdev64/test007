@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2a2156">
+  <title>The Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <!-- Sound toggle -->
+  <button id="muteBtn" class="mute-btn" aria-label="Toggle sound">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M8 18h8l11-9v30l-11-9H8z" fill="#ffd23f" stroke="#241a3b" stroke-width="4" stroke-linejoin="round"/>
+      <g class="waves" fill="none" stroke="#241a3b" stroke-width="4" stroke-linecap="round">
+        <path d="M33 18c3 3 3 9 0 12"/>
+        <path d="M38 13c6 6 6 16 0 22"/>
+      </g>
+      <g class="cross" fill="none" stroke="#ff5470" stroke-width="5" stroke-linecap="round">
+        <path d="M33 18l10 12M43 18L33 30"/>
+      </g>
+    </svg>
+  </button>
+
+  <header class="title">
+    <h1>THE VAULT</h1>
+    <p id="hint">Spin the dial &bull; Set each digit &bull; Crack the code</p>
+  </header>
+
+  <main class="stage">
+    <div class="vault" id="vault">
+      <div class="vault-body">
+        <!-- Hinges -->
+        <span class="hinge h1"></span>
+        <span class="hinge h2"></span>
+
+        <!-- Inside of the vault -->
+        <div class="interior" id="interior">
+          <svg class="interior-art" viewBox="0 0 300 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2f2560"/>
+                <stop offset="1" stop-color="#1a1436"/>
+              </linearGradient>
+              <radialGradient id="glowG" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#fff1b0" stop-opacity=".75"/>
+                <stop offset=".5" stop-color="#ffd76a" stop-opacity=".25"/>
+                <stop offset="1" stop-color="#ffd76a" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff09a"/>
+                <stop offset="1" stop-color="#f2a71b"/>
+              </linearGradient>
+            </defs>
+            <rect width="300" height="330" fill="url(#wallG)"/>
+            <polygon points="0,0 300,0 270,30 30,30" fill="#120d28"/>
+            <polygon points="0,0 30,30 30,300 0,330" fill="#17112f"/>
+            <polygon points="300,0 270,30 270,300 300,330" fill="#17112f"/>
+            <polygon points="0,330 30,300 270,300 300,330" fill="#3d3070"/>
+            <!-- wall panel lines -->
+            <g stroke="#3b3074" stroke-width="3">
+              <line x1="110" y1="30" x2="110" y2="300"/>
+              <line x1="190" y1="30" x2="190" y2="300"/>
+            </g>
+            <circle cx="150" cy="120" r="115" fill="url(#glowG)" class="glow-pulse"/>
+            <!-- shelf -->
+            <rect x="30" y="176" width="240" height="14" rx="3" fill="#c07a3a" stroke="#241a3b" stroke-width="4"/>
+            <rect x="34" y="190" width="232" height="6" fill="#6b3d1b"/>
+            <path d="M52 196 l10 14 M248 196 l-10 14" stroke="#241a3b" stroke-width="5" stroke-linecap="round"/>
+            <!-- gem on shelf left -->
+            <g transform="translate(62 150)">
+              <polygon points="0,10 10,0 26,0 36,10 18,28" fill="#4fe0ff" stroke="#241a3b" stroke-width="3.5" stroke-linejoin="round"/>
+              <polygon points="10,0 18,10 26,0" fill="#b8f6ff"/>
+              <line x1="0" y1="10" x2="36" y2="10" stroke="#241a3b" stroke-width="2.5"/>
+            </g>
+            <!-- potion on shelf right -->
+            <g transform="translate(222 134)">
+              <rect x="8" y="0" width="12" height="10" fill="#c07a3a" stroke="#241a3b" stroke-width="3"/>
+              <path d="M8 10 v6 q-10 6 -10 16 q0 12 16 12 q16 0 16 -12 q0 -10 -10 -16 v-6z" fill="#ff5ea8" stroke="#241a3b" stroke-width="3.5" stroke-linejoin="round"/>
+              <circle cx="7" cy="30" r="3" fill="#ffd0e6"/>
+            </g>
+            <!-- gold bars -->
+            <g stroke="#241a3b" stroke-width="3.5" stroke-linejoin="round">
+              <polygon points="40,298 96,298 88,278 48,278" fill="url(#goldG)"/>
+              <polygon points="98,298 154,298 146,278 106,278" fill="url(#goldG)"/>
+              <polygon points="68,278 124,278 116,258 76,258" fill="url(#goldG)"/>
+            </g>
+            <g fill="#fff8c9" opacity=".9">
+              <rect x="54" y="282" width="10" height="4" rx="2"/>
+              <rect x="112" y="282" width="10" height="4" rx="2"/>
+              <rect x="82" y="262" width="10" height="4" rx="2"/>
+            </g>
+            <!-- coin stacks -->
+            <g stroke="#241a3b" stroke-width="3">
+              <g fill="#ffc63a">
+                <rect x="186" y="270" width="36" height="28" rx="4"/>
+                <ellipse cx="204" cy="270" rx="18" ry="6" fill="#ffe27a"/>
+                <rect x="226" y="256" width="36" height="42" rx="4"/>
+                <ellipse cx="244" cy="256" rx="18" ry="6" fill="#ffe27a"/>
+              </g>
+              <g fill="none" stroke-width="2">
+                <line x1="186" y1="280" x2="222" y2="280"/><line x1="186" y1="289" x2="222" y2="289"/>
+                <line x1="226" y1="266" x2="262" y2="266"/><line x1="226" y1="276" x2="262" y2="276"/><line x1="226" y1="287" x2="262" y2="287"/>
+              </g>
+              <ellipse cx="170" cy="294" rx="12" ry="5" fill="#ffd54d"/>
+            </g>
+          </svg>
+
+          <!-- The note -->
+          <button class="note" id="note" aria-label="Pick up the note">
+            <svg viewBox="0 0 140 96" aria-hidden="true">
+              <ellipse cx="70" cy="88" rx="52" ry="6" fill="#000" opacity=".35"/>
+              <rect x="22" y="16" width="96" height="60" rx="4" fill="#f7e4b6" stroke="#241a3b" stroke-width="4"/>
+              <g stroke="#c9a265" stroke-width="3" stroke-linecap="round">
+                <line x1="34" y1="30" x2="58" y2="30"/>
+                <line x1="34" y1="42" x2="54" y2="42"/>
+                <line x1="34" y1="54" x2="58" y2="54"/>
+                <line x1="84" y1="30" x2="106" y2="30"/>
+                <line x1="86" y1="42" x2="106" y2="42"/>
+                <line x1="84" y1="54" x2="104" y2="54"/>
+                <line x1="34" y1="66" x2="106" y2="66"/>
+              </g>
+              <rect x="8" y="10" width="20" height="72" rx="10" fill="#e9c785" stroke="#241a3b" stroke-width="4"/>
+              <rect x="112" y="10" width="20" height="72" rx="10" fill="#e9c785" stroke="#241a3b" stroke-width="4"/>
+              <rect x="64" y="14" width="12" height="64" fill="#e2384f" stroke="#241a3b" stroke-width="3"/>
+              <circle cx="70" cy="46" r="14" fill="#c81e3a" stroke="#241a3b" stroke-width="4"/>
+              <path d="M70 37 l3 6 6 1 -4.5 4 1 6 -5.5 -3 -5.5 3 1 -6 -4.5 -4 6 -1z" fill="#ff8a9b"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- The door -->
+        <div class="door" id="door">
+          <div class="door-face door-front">
+            <span class="rivet r1"></span><span class="rivet r2"></span>
+            <span class="rivet r3"></span><span class="rivet r4"></span>
+
+            <div class="display" id="display" aria-live="polite"></div>
+
+            <div class="dial-wrap">
+              <svg class="dial-pointer" viewBox="0 0 40 30" aria-hidden="true">
+                <path d="M4 4 H36 L20 26 Z" fill="#ff5470" stroke="#241a3b" stroke-width="4" stroke-linejoin="round"/>
+              </svg>
+              <div class="dial" id="dial" role="slider" aria-label="Combination dial" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0">
+                <svg viewBox="-100 -100 200 200" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="faceG" cx="40%" cy="35%" r="75%">
+                      <stop offset="0" stop-color="#ffffff"/>
+                      <stop offset=".6" stop-color="#e3e8f5"/>
+                      <stop offset="1" stop-color="#b8c2dc"/>
+                    </radialGradient>
+                    <radialGradient id="knobG" cx="35%" cy="30%" r="80%">
+                      <stop offset="0" stop-color="#ffe47a"/>
+                      <stop offset="1" stop-color="#f29a1d"/>
+                    </radialGradient>
+                  </defs>
+                  <!-- knurled ring -->
+                  <circle r="96" fill="#6d7898" stroke="#241a3b" stroke-width="5"/>
+                  <circle r="90" fill="none" stroke="#4a5476" stroke-width="7" stroke-dasharray="4 4"/>
+                  <!-- face -->
+                  <circle r="82" fill="url(#faceG)" stroke="#241a3b" stroke-width="5"/>
+                  <circle r="74" fill="none" stroke="#241a3b" stroke-width="7" stroke-dasharray="1.6 7.7" opacity=".75"/>
+                  <g id="dialNums"></g>
+                  <!-- knob -->
+                  <circle r="31" fill="url(#knobG)" stroke="#241a3b" stroke-width="5"/>
+                  <g stroke="#b9700f" stroke-width="4" stroke-linecap="round">
+                    <line x1="-13" y1="-8" x2="-13" y2="8"/>
+                    <line x1="0" y1="-12" x2="0" y2="12"/>
+                    <line x1="13" y1="-8" x2="13" y2="8"/>
+                  </g>
+                  <ellipse cx="-11" cy="-17" rx="9" ry="5" fill="#fff" opacity=".7" transform="rotate(-30 -11 -17)"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="door-face door-back">
+            <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <g stroke="#241a3b" stroke-width="4">
+                <rect x="96" y="56" width="104" height="14" rx="6" fill="#c9d2e8"/>
+                <rect x="96" y="150" width="104" height="14" rx="6" fill="#c9d2e8"/>
+                <rect x="94" y="64" width="12" height="94" rx="5" fill="#9aa6c4"/>
+              </g>
+              <g transform="translate(92 110)">
+                <circle r="40" fill="none" stroke="#3d4868" stroke-width="16" stroke-dasharray="9 7"/>
+                <circle r="34" fill="#8a97ba" stroke="#241a3b" stroke-width="4"/>
+                <circle r="10" fill="#ffd23f" stroke="#241a3b" stroke-width="4"/>
+              </g>
+              <g transform="translate(46 54)">
+                <circle r="20" fill="none" stroke="#3d4868" stroke-width="10" stroke-dasharray="6 5"/>
+                <circle r="16" fill="#a6b1cf" stroke="#241a3b" stroke-width="4"/>
+                <circle r="5" fill="#241a3b"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="feet"><span></span><span></span></div>
+    </div>
+
+    <div class="controls" id="controls">
+      <button class="btn btn-del" id="delBtn" aria-label="Delete last digit">
+        <svg viewBox="0 0 48 36" aria-hidden="true">
+          <path d="M16 4h26a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H16L3 18z" fill="#fff" stroke="#241a3b" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M24 12l12 12M36 12L24 24" stroke="#241a3b" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button class="btn btn-set" id="setBtn">SET <span class="cur" id="curDigit">0</span></button>
+      <button class="btn btn-unlock" id="unlockBtn">
+        <svg class="wheel" id="wheel" viewBox="-30 -30 60 60" aria-hidden="true">
+          <g stroke="#241a3b" stroke-width="4" stroke-linecap="round">
+            <line x1="0" y1="-24" x2="0" y2="24"/>
+            <line x1="-21" y1="-12" x2="21" y2="12"/>
+            <line x1="-21" y1="12" x2="21" y2="-12"/>
+          </g>
+          <circle r="20" fill="none" stroke="#241a3b" stroke-width="9"/>
+          <circle r="20" fill="none" stroke="#e9eefb" stroke-width="3"/>
+          <circle r="7" fill="#ffd23f" stroke="#241a3b" stroke-width="3.5"/>
+        </svg>
+        <span>UNLOCK</span>
+      </button>
+    </div>
+
+    <p class="open-msg" id="openMsg">Something is inside&hellip; tap the note!</p>
+  </main>
+
+  <!-- Note modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="scroll">
+      <span class="roll top"></span>
+      <div class="paper">
+        <p class="paper-top">You found a secret symbol</p>
+        <div class="symbol" id="symbol"></div>
+        <p class="paper-bottom">Remember it &mdash; you will need it!</p>
+      </div>
+      <span class="roll bottom"></span>
+      <button class="btn btn-close" id="closeModal">GOT IT!</button>
+    </div>
+  </div>
+
+  <div class="fx" id="fx" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
