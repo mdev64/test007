@@ -20,28 +20,40 @@
     <svg class="scene-bg" viewBox="0 0 390 760" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <pattern id="bricks" width="60" height="40" patternUnits="userSpaceOnUse">
-          <rect width="60" height="40" fill="#b9593e"/>
-          <rect x="4" y="4" width="22" height="4" rx="2" fill="#d67c5f" opacity=".55"/>
-          <rect x="34" y="24" width="20" height="4" rx="2" fill="#d67c5f" opacity=".55"/>
-          <path d="M0 20H60M0 40H60M0 0H60M30 0V20M0 20V40M60 20V40" stroke="#7a3322" stroke-width="3"/>
+          <rect width="60" height="40" fill="#6e3a2c"/>
+          <rect x="4" y="4" width="22" height="4" rx="2" fill="#8a4c3a" opacity=".55"/>
+          <rect x="34" y="24" width="20" height="4" rx="2" fill="#8a4c3a" opacity=".55"/>
+          <path d="M0 20H60M0 40H60M0 0H60M30 0V20M0 20V40M60 20V40" stroke="#3c1d14" stroke-width="3"/>
         </pattern>
         <radialGradient id="lampGlow" cx="50%" cy="30%" r="60%">
-          <stop offset="0" stop-color="#ffe7a1" stop-opacity=".7"/>
-          <stop offset="1" stop-color="#ffe7a1" stop-opacity="0"/>
+          <stop offset="0" stop-color="#e9f7c6" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#e9f7c6" stop-opacity="0"/>
         </radialGradient>
         <linearGradient id="wallShade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#1c1530" stop-opacity=".75"/>
-          <stop offset=".35" stop-color="#1c1530" stop-opacity=".15"/>
-          <stop offset="1" stop-color="#1c1530" stop-opacity=".35"/>
+          <stop offset="0" stop-color="#0d0a18" stop-opacity=".9"/>
+          <stop offset=".35" stop-color="#0d0a18" stop-opacity=".3"/>
+          <stop offset="1" stop-color="#0d0a18" stop-opacity=".6"/>
         </linearGradient>
         <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#6b4430"/>
-          <stop offset="1" stop-color="#3d261b"/>
+          <stop offset="0" stop-color="#4a3226"/>
+          <stop offset="1" stop-color="#241712"/>
         </linearGradient>
       </defs>
       <rect width="390" height="610" fill="url(#bricks)"/>
       <rect width="390" height="610" fill="url(#wallShade)"/>
-      <ellipse cx="195" cy="230" rx="230" ry="260" fill="url(#lampGlow)"/>
+      <ellipse class="lit" cx="195" cy="230" rx="230" ry="260" fill="url(#lampGlow)"/>
+      <!-- cobwebs -->
+      <g class="cobweb" fill="none" stroke="#d8d4e6" stroke-width="1.3" opacity=".45">
+        <path d="M0 0 L70 0 M0 0 L0 80 M0 0 L62 34 M0 0 L30 70"/>
+        <path d="M18 0 Q14 10 0 14 M36 0 Q30 22 0 30 M54 0 Q46 34 0 50 M68 0 Q58 46 0 72"/>
+      </g>
+      <g class="cobweb" fill="none" stroke="#d8d4e6" stroke-width="1.3" opacity=".35" transform="translate(390 0) scale(-1 1)">
+        <path d="M0 0 L54 0 M0 0 L0 60 M0 0 L44 30"/>
+        <path d="M16 0 Q12 10 0 13 M32 0 Q26 20 0 28 M48 0 Q40 32 0 46"/>
+      </g>
+      <!-- cracks and stains -->
+      <path d="M330 120 l-8 18 l6 10 l-10 22 M60 300 l10 14 l-4 12 l12 18" fill="none" stroke="#1a0d09" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <path d="M318 560 q8 -30 2 -60 q10 26 4 60z" fill="#1b2a12" opacity=".45"/>
       <!-- floor -->
       <rect y="600" width="390" height="160" fill="url(#floorG)"/>
       <g stroke="#2e1c13" stroke-width="3">
@@ -50,26 +62,32 @@
       </g>
       <rect y="590" width="390" height="16" fill="#3b2518" stroke="#241a3b" stroke-width="4"/>
       <!-- door frame -->
-      <rect x="83" y="168" width="224" height="436" rx="8" fill="#6b3f22" stroke="#241a3b" stroke-width="5"/>
-      <rect x="93" y="178" width="204" height="426" rx="4" fill="#4a2a16"/>
-      <!-- lamp -->
-      <g transform="translate(195 112)">
-        <rect x="-6" y="-14" width="12" height="20" rx="3" fill="#3d3353" stroke="#241a3b" stroke-width="4"/>
-        <circle cx="0" cy="22" r="14" fill="#fff2b3" stroke="#241a3b" stroke-width="4" class="bulb"/>
-        <path d="M-26 14 L26 14 L16 -6 L-16 -6Z" fill="#2f8f83" stroke="#241a3b" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="83" y="168" width="224" height="436" rx="6" fill="#3f444d" stroke="#241a3b" stroke-width="5"/>
+      <rect x="93" y="178" width="204" height="426" rx="3" fill="#1f2228"/>
+      <g fill="#6b717b" stroke="#241a3b" stroke-width="1.5">
+        <circle cx="88" cy="190" r="2.6"/><circle cx="88" cy="300" r="2.6"/><circle cx="88" cy="410" r="2.6"/><circle cx="88" cy="520" r="2.6"/>
+        <circle cx="302" cy="190" r="2.6"/><circle cx="302" cy="300" r="2.6"/><circle cx="302" cy="410" r="2.6"/><circle cx="302" cy="520" r="2.6"/>
       </g>
-      <!-- plant -->
+      <!-- lamp -->
+      <line x1="195" y1="0" x2="195" y2="98" stroke="#241a3b" stroke-width="3"/>
+      <g transform="translate(195 112)">
+        <rect x="-6" y="-14" width="12" height="20" rx="3" fill="#2a2536" stroke="#241a3b" stroke-width="4"/>
+        <circle cx="0" cy="22" r="14" fill="#5d5a4a" stroke="#241a3b" stroke-width="4"/>
+        <circle class="lit" cx="0" cy="22" r="12" fill="#f1ffd2"/>
+        <path d="M-26 14 L26 14 L16 -6 L-16 -6Z" fill="#3a4a47" stroke="#241a3b" stroke-width="4" stroke-linejoin="round"/>
+      </g>
+      <!-- dead plant -->
       <g transform="translate(36 520)">
-        <path d="M0 0 C-20 -30 -10 -60 6 -70 C4 -40 10 -20 6 0Z" fill="#3fb36b" stroke="#241a3b" stroke-width="4"/>
-        <path d="M10 0 C30 -26 34 -54 20 -76 C10 -50 6 -24 10 0Z" fill="#53cf80" stroke="#241a3b" stroke-width="4"/>
-        <path d="M4 0 C-8 -20 -28 -26 -36 -20 C-22 -14 -10 -6 4 0Z" fill="#2f9e5a" stroke="#241a3b" stroke-width="4"/>
-        <path d="M-18 0 H32 L26 72 H-12Z" fill="#e2724c" stroke="#241a3b" stroke-width="4" stroke-linejoin="round"/>
-        <rect x="-22" y="-4" width="58" height="14" rx="4" fill="#f08a62" stroke="#241a3b" stroke-width="4"/>
+        <path d="M0 0 C-20 -30 -10 -50 -2 -52 C2 -36 8 -20 6 0Z" fill="#5a5a34" stroke="#241a3b" stroke-width="4"/>
+        <path d="M10 0 C22 -20 30 -36 44 -34 C30 -22 16 -10 10 0Z" fill="#6b5f36" stroke="#241a3b" stroke-width="4"/>
+        <path d="M4 0 C-8 -14 -28 -12 -36 0 C-22 -4 -10 -2 4 0Z" fill="#4c4a2c" stroke="#241a3b" stroke-width="4"/>
+        <path d="M-18 0 H32 L26 72 H-12Z" fill="#7a4434" stroke="#241a3b" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="-22" y="-4" width="58" height="14" rx="4" fill="#8c5240" stroke="#241a3b" stroke-width="4"/>
       </g>
       <!-- door mat -->
       <g transform="translate(120 612)">
-        <rect width="150" height="34" rx="8" fill="#d4913a" stroke="#241a3b" stroke-width="4"/>
-        <g stroke="#a8691f" stroke-width="4"><line x1="20" y1="8" x2="20" y2="26"/><line x1="40" y1="8" x2="40" y2="26"/><line x1="60" y1="8" x2="60" y2="26"/><line x1="90" y1="8" x2="90" y2="26"/><line x1="110" y1="8" x2="110" y2="26"/><line x1="130" y1="8" x2="130" y2="26"/></g>
+        <rect width="150" height="34" rx="8" fill="#6e5532" stroke="#241a3b" stroke-width="4"/>
+        <g stroke="#4f3b20" stroke-width="4"><line x1="20" y1="8" x2="20" y2="26"/><line x1="40" y1="8" x2="40" y2="26"/><line x1="60" y1="8" x2="60" y2="26"/><line x1="90" y1="8" x2="90" y2="26"/><line x1="110" y1="8" x2="110" y2="26"/><line x1="130" y1="8" x2="130" y2="26"/></g>
       </g>
     </svg>
 
@@ -103,34 +121,62 @@
       <div class="door" id="door" role="button" aria-label="Door">
         <svg viewBox="0 0 188 414" preserveAspectRatio="none" aria-hidden="true">
           <defs>
-            <linearGradient id="woodG" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#b86a31"/><stop offset=".5" stop-color="#cf8445"/><stop offset="1" stop-color="#b0632c"/>
+            <linearGradient id="steelG" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#565d68"/><stop offset=".45" stop-color="#8a929e"/><stop offset=".55" stop-color="#7c848f"/><stop offset="1" stop-color="#4f5661"/>
             </linearGradient>
+            <linearGradient id="panelG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#4b525c"/><stop offset="1" stop-color="#5f6671"/>
+            </linearGradient>
+            <linearGradient id="plateG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d4d8de"/><stop offset="1" stop-color="#8f959e"/>
+            </linearGradient>
+            <pattern id="hazard" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="18" height="18" fill="#c99a1c"/><rect width="9" height="18" fill="#1d1a24"/>
+            </pattern>
           </defs>
-          <rect x="2.5" y="2.5" width="183" height="411" rx="4" fill="url(#woodG)" stroke="#241a3b" stroke-width="5"/>
-          <rect x="22" y="26" width="144" height="150" rx="8" fill="#b0632c" stroke="#241a3b" stroke-width="4"/>
-          <rect x="22" y="200" width="144" height="190" rx="8" fill="#b0632c" stroke="#241a3b" stroke-width="4"/>
-          <g stroke="#9a5222" stroke-width="3" stroke-linecap="round" fill="none">
-            <path d="M40 60 q20 -8 40 0 t40 0"/><path d="M44 140 q24 -6 50 2"/>
-            <path d="M40 250 q30 -10 60 0 t40 -4"/><path d="M50 330 q20 8 50 0"/>
+          <rect x="2.5" y="2.5" width="183" height="411" rx="3" fill="url(#steelG)" stroke="#241a3b" stroke-width="5"/>
+          <rect x="18" y="20" width="152" height="164" rx="3" fill="url(#panelG)" stroke="#241a3b" stroke-width="3"/>
+          <rect x="18" y="200" width="152" height="196" rx="3" fill="url(#panelG)" stroke="#241a3b" stroke-width="3"/>
+          <!-- brushed metal streaks + scratches -->
+          <g stroke="#a3aab4" stroke-width="1" opacity=".35">
+            <path d="M24 40 H160 M24 72 H120 M30 150 H164 M24 230 H150 M40 280 H164 M24 360 H140"/>
           </g>
-          <!-- sign -->
-          <g transform="translate(94 84)">
-            <rect x="-52" y="-20" width="104" height="40" rx="8" fill="#f4ead2" stroke="#241a3b" stroke-width="4"/>
-            <text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-family="Lilita One, sans-serif" font-size="20" fill="#c0392b">PRIVATE</text>
+          <g stroke="#2e333a" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".8">
+            <path d="M34 170 l22 -10 M120 260 l16 8 l12 -3 M44 380 l18 -6"/>
           </g>
+          <!-- rust stains -->
+          <g fill="#7a4126" opacity=".55">
+            <ellipse cx="30" cy="392" rx="12" ry="5"/><path d="M150 186 q4 16 0 30 q-5 -14 0 -30z"/><ellipse cx="160" cy="30" rx="8" ry="4"/>
+          </g>
+          <!-- rivets -->
+          <line x1="10" y1="16" x2="10" y2="404" stroke="#241a3b" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 32"/>
+          <line x1="10" y1="16" x2="10" y2="404" stroke="#b3b9c2" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 32"/>
+          <line x1="178" y1="16" x2="178" y2="404" stroke="#241a3b" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 32"/>
+          <line x1="178" y1="16" x2="178" y2="404" stroke="#b3b9c2" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 32"/>
+          <!-- name plate -->
+          <g transform="translate(94 96) rotate(-1.5)">
+            <rect x="-68" y="-44" width="136" height="88" rx="5" fill="url(#plateG)" stroke="#241a3b" stroke-width="4"/>
+            <rect x="-61" y="-37" width="122" height="74" rx="3" fill="none" stroke="#6f7680" stroke-width="1.5"/>
+            <g fill="#4e545d" stroke="#241a3b" stroke-width="1.2"><circle cx="-60" cy="-36" r="3"/><circle cx="60" cy="-36" r="3"/><circle cx="-60" cy="36" r="3"/><circle cx="60" cy="36" r="3"/></g>
+            <text x="0" y="-17" text-anchor="middle" dominant-baseline="central" font-family="Lilita One, sans-serif" font-size="22" letter-spacing="1" fill="#2a2f38">SECRET LAB</text>
+            <text x="0" y="3" text-anchor="middle" dominant-baseline="central" font-family="Caveat, cursive" font-weight="700" font-size="15" fill="#3d434c">of The</text>
+            <text x="0" y="22" text-anchor="middle" dominant-baseline="central" font-family="Lilita One, sans-serif" font-size="17" letter-spacing=".5" fill="#8e1b1b">SANTA CLAUSE</text>
+            <path d="M40 30 q6 6 14 4" stroke="#7a4126" stroke-width="2" fill="none" opacity=".7"/>
+          </g>
+          <!-- hazard band -->
+          <rect x="18" y="306" width="152" height="20" fill="url(#hazard)" stroke="#241a3b" stroke-width="3" opacity=".85"/>
+          <text x="94" y="352" text-anchor="middle" dominant-baseline="central" font-family="Lilita One, sans-serif" font-size="11" letter-spacing="1" fill="#c3c8cf" opacity=".75">AUTHORISED ELVES ONLY</text>
           <!-- hinges -->
-          <rect x="-2" y="40" width="14" height="34" rx="3" fill="#8d8aa3" stroke="#241a3b" stroke-width="3.5"/>
-          <rect x="-2" y="340" width="14" height="34" rx="3" fill="#8d8aa3" stroke="#241a3b" stroke-width="3.5"/>
+          <rect x="-2" y="40" width="14" height="34" rx="2" fill="#5c626b" stroke="#241a3b" stroke-width="3.5"/>
+          <rect x="-2" y="340" width="14" height="34" rx="2" fill="#5c626b" stroke="#241a3b" stroke-width="3.5"/>
           <!-- handle -->
           <g class="handle-plate">
-            <rect x="148" y="200" width="24" height="64" rx="10" fill="#ffc63a" stroke="#241a3b" stroke-width="4"/>
-            <circle cx="160" cy="248" r="4" fill="#241a3b"/>
-            <rect x="158" y="248" width="4" height="9" fill="#241a3b"/>
+            <rect x="148" y="200" width="24" height="64" rx="5" fill="#a9afb8" stroke="#241a3b" stroke-width="4"/>
+            <circle cx="160" cy="206" r="1.8" fill="#4e545d"/><circle cx="160" cy="258" r="1.8" fill="#4e545d"/>
           </g>
           <g class="handle" id="doorHandle">
-            <rect x="128" y="212" width="42" height="12" rx="6" fill="#ffd96a" stroke="#241a3b" stroke-width="4"/>
-            <circle cx="160" cy="218" r="9" fill="#ffc63a" stroke="#241a3b" stroke-width="4"/>
+            <rect x="128" y="212" width="42" height="12" rx="4" fill="#d2d6dc" stroke="#241a3b" stroke-width="4"/>
+            <circle cx="160" cy="218" r="9" fill="#9aa1ab" stroke="#241a3b" stroke-width="4"/>
           </g>
         </svg>
       </div>
@@ -148,6 +194,21 @@
           <rect x="10" y="65" width="9" height="8" rx="2" fill="#ff7a8c"/><rect x="23.5" y="65" width="9" height="8" rx="2"/><rect x="37" y="65" width="9" height="8" rx="2" fill="#7dea9a"/>
         </g>
         <circle class="kp-led" cx="28" cy="16" r="4.5" stroke="#241a3b" stroke-width="2"/>
+      </svg>
+    </button>
+
+    <!-- Sticky note pinned above the keypad -->
+    <button class="sticky-btn" id="stickyBtn" aria-label="A sticky note pinned to the wall">
+      <svg viewBox="0 0 60 60" aria-hidden="true">
+        <g transform="rotate(-6 30 30)">
+          <path d="M6 8 H54 V48 L46 56 H6Z" fill="#f2dc6b" stroke="#241a3b" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M54 48 L46 48 V56" fill="#cdb44a" stroke="#241a3b" stroke-width="2.5" stroke-linejoin="round"/>
+          <g stroke="#5a4a8a" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8">
+            <path d="M13 20 q8 -2 14 0 t16 -1"/><path d="M13 27 q10 -2 18 0 t10 0"/><path d="M13 34 q6 -2 12 0 t18 0"/><path d="M13 41 q8 -2 20 0"/>
+          </g>
+        </g>
+        <circle cx="30" cy="9" r="5" fill="#d7263d" stroke="#241a3b" stroke-width="2.5"/>
+        <circle cx="28.5" cy="7.5" r="1.4" fill="#fff" opacity=".7"/>
       </svg>
     </button>
   </section>
@@ -201,10 +262,11 @@
       </g>
       <!-- hanging lamp -->
       <line x1="140" y1="0" x2="140" y2="150" stroke="#241a3b" stroke-width="4"/>
-      <polygon points="114,190 166,190 252,470 24,470" fill="#ffe9a8" opacity=".2"/>
-      <ellipse cx="140" cy="420" rx="170" ry="160" fill="url(#roomGlow)"/>
+      <polygon class="lit" style="--o:.2" points="114,190 166,190 252,470 24,470" fill="#ffe9a8"/>
+      <ellipse class="lit" cx="140" cy="420" rx="170" ry="160" fill="url(#roomGlow)"/>
       <path d="M105 192 H175 L159 150 H121Z" fill="#2f8f83" stroke="#241a3b" stroke-width="5" stroke-linejoin="round"/>
-      <circle cx="140" cy="196" r="10" fill="#fff4c2" stroke="#241a3b" stroke-width="4" class="flicker"/>
+      <circle cx="140" cy="196" r="10" fill="#6a6450" stroke="#241a3b" stroke-width="4"/>
+      <circle class="lit" cx="140" cy="196" r="8" fill="#fff4c2"/>
       <!-- floor -->
       <rect y="536" width="390" height="224" fill="url(#roomFloor)"/>
       <g stroke="#3a2216" stroke-width="3">
@@ -219,23 +281,30 @@
       <g stroke="#241a3b" stroke-linejoin="round">
         <rect x="258" y="186" width="122" height="362" rx="6" fill="#7a4520" stroke-width="5"/>
         <rect x="270" y="198" width="98" height="338" fill="#3e2212" stroke-width="3"/>
+        <!-- just a few old, faded books -->
         <g stroke-width="2.5">
-          <rect x="274" y="232" width="10" height="48" fill="#c0392b"/><rect x="284" y="240" width="8" height="40" fill="#2f8f83"/>
-          <rect x="292" y="228" width="12" height="52" fill="#e2a72e"/><rect x="304" y="236" width="9" height="44" fill="#5b4bb7"/>
-          <rect x="322" y="238" width="11" height="42" fill="#3d7dd8"/><rect x="333" y="230" width="9" height="50" fill="#8e5a2b"/>
-          <rect x="342" y="244" width="10" height="36" fill="#d35480" transform="rotate(12 352 280)"/>
-          <rect x="274" y="318" width="12" height="44" fill="#8e5a2b"/><rect x="286" y="310" width="9" height="52" fill="#4fae5c"/>
-          <rect x="295" y="322" width="11" height="40" fill="#e2a72e"/><rect x="306" y="314" width="10" height="48" fill="#c0392b"/>
-          <rect x="316" y="320" width="8" height="42" fill="#5b4bb7"/>
-          <rect x="336" y="330" width="22" height="32" rx="4" fill="#b9c3dd"/>
-          <rect x="276" y="420" width="40" height="10" fill="#2f8f83"/><rect x="278" y="410" width="36" height="10" fill="#c0392b"/><rect x="274" y="430" width="44" height="14" fill="#e2a72e"/>
-          <rect x="324" y="398" width="10" height="46" fill="#3d7dd8"/><rect x="334" y="404" width="12" height="40" fill="#d35480"/><rect x="346" y="396" width="9" height="48" fill="#8e5a2b"/><rect x="355" y="408" width="9" height="36" fill="#4fae5c"/>
-          <rect x="278" y="482" width="40" height="44" rx="3" fill="#a06a3c"/><path d="M278 494 h40" fill="none"/>
-          <rect x="326" y="490" width="12" height="36" fill="#5b4bb7"/><rect x="338" y="484" width="12" height="42" fill="#c0392b"/><rect x="350" y="494" width="10" height="32" fill="#2f8f83"/>
+          <rect x="276" y="236" width="12" height="44" fill="#7d3a32"/><rect x="288" y="242" width="11" height="38" fill="#3f6b66"/>
+          <rect x="300" y="240" width="11" height="40" fill="#6e5f3a" transform="rotate(14 311 280)"/>
+          <rect x="276" y="318" width="11" height="42" fill="#6b5032"/><rect x="287" y="312" width="12" height="48" fill="#3f6b66"/><rect x="299" y="322" width="10" height="38" fill="#4a4380"/>
+          <rect x="276" y="398" width="12" height="46" fill="#7d3a32"/><rect x="288" y="404" width="11" height="40" fill="#6e5f3a"/>
+          <rect x="334" y="408" width="11" height="36" fill="#3d5470" transform="rotate(-12 334 444)"/>
+          <rect x="280" y="500" width="40" height="10" fill="#4a4380"/><rect x="282" y="510" width="36" height="14" fill="#6b5032"/>
+          <rect x="336" y="494" width="20" height="30" rx="4" fill="#8b9178"/><rect x="334" y="488" width="24" height="7" rx="2" fill="#5b4a33"/>
         </g>
         <g fill="#8f5426" stroke-width="3">
           <rect x="266" y="278" width="106" height="10"/><rect x="266" y="360" width="106" height="10"/>
           <rect x="266" y="442" width="106" height="10"/><rect x="266" y="524" width="106" height="12"/>
+        </g>
+        <!-- dust and cobwebs -->
+        <g fill="#c9c2b2" opacity=".4" stroke="none">
+          <rect x="266" y="277" width="106" height="3"/><rect x="266" y="359" width="106" height="3"/><rect x="266" y="441" width="106" height="3"/><rect x="266" y="523" width="106" height="3"/>
+        </g>
+        <rect x="270" y="198" width="98" height="338" fill="#bfb6a3" opacity=".1" stroke="none"/>
+        <g fill="none" stroke="#e4e0ee" stroke-width="1.2" opacity=".55">
+          <path d="M368 198 L320 198 M368 198 L368 250 M368 198 L330 232 M368 198 L346 246"/>
+          <path d="M356 198 Q358 206 368 208 M342 198 Q346 216 368 220 M328 198 Q334 226 368 234"/>
+          <path d="M270 452 L300 452 M270 452 L270 480 M270 452 L292 474"/>
+          <path d="M280 452 Q280 460 270 462 M292 452 Q290 468 270 472"/>
         </g>
       </g>
       <!-- table -->
@@ -266,8 +335,8 @@
         <circle cx="32" cy="32" r="22" fill="#fffaf0" stroke="#241a3b" stroke-width="3"/>
         <g stroke="#241a3b" stroke-width="2.5" stroke-linecap="round"><path d="M32 13v4M32 47v4M13 32h4M47 32h4"/></g>
         <g class="clock-hands" stroke="#241a3b" stroke-linecap="round">
-          <path d="M32 32 L22 38" stroke-width="4"/>
-          <path d="M32 32 L38 15" stroke-width="3"/>
+          <path id="hourHand" d="M32 32 V21" stroke-width="4"/>
+          <path id="minuteHand" d="M32 32 V14" stroke-width="3"/>
         </g>
         <circle cx="32" cy="32" r="3" fill="#c0392b"/>
       </svg>
@@ -301,16 +370,8 @@
 
     <button class="room-thing" id="shelfBtn" aria-label="Bookshelf" style="left:66.154%;top:24.474%;width:31.282%;height:47.632%"></button>
 
-    <button class="room-coin" id="roomCoin" aria-label="Something shiny on the floor" style="left:77.436%;top:77.368%;width:8.205%;height:4.211%">
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <ellipse cx="16" cy="18" rx="12" ry="7" fill="#e7a21d" stroke="#241a3b" stroke-width="3"/>
-        <ellipse cx="16" cy="16" rx="12" ry="7" fill="#ffd54d" stroke="#241a3b" stroke-width="3"/>
-        <ellipse cx="16" cy="16" rx="7" ry="3.6" fill="none" stroke="#e7a21d" stroke-width="2"/>
-      </svg>
-    </button>
-
     <!-- Briefcase on the table -->
-    <button class="room-thing room-case" id="roomCase" aria-label="Briefcase" style="left:24.615%;top:50.526%;width:35.897%;height:12.237%">
+    <button class="room-thing room-case" id="roomCase" aria-label="Briefcase" style="left:34.615%;top:52.86%;width:29.487%;height:10.09%">
       <svg viewBox="0 0 180 120" aria-hidden="true">
         <ellipse cx="90" cy="114" rx="86" ry="6" fill="#000" opacity=".3"/>
         <polygon points="22,40 158,40 174,76 6,76" fill="#8a5430" stroke="#241a3b" stroke-width="4" stroke-linejoin="round"/>
@@ -323,7 +384,29 @@
         <g fill="#e8e3d0" stroke="#241a3b" stroke-width="2"><rect x="72" y="84" width="10" height="14" rx="2"/><rect x="85" y="84" width="10" height="14" rx="2"/><rect x="98" y="84" width="10" height="14" rx="2"/></g>
       </svg>
     </button>
+
+    <!-- Piggy bank on the table (drag it off to drop it) -->
+    <button class="room-thing piggy" id="piggy" aria-label="Piggy bank" style="left:21.538%;top:57.6%;width:12.308%;height:5.05%">
+      <svg viewBox="0 0 60 48" aria-hidden="true">
+        <ellipse cx="30" cy="46" rx="20" ry="2.5" fill="#000" opacity=".3"/>
+        <g stroke="#241a3b" stroke-width="3" stroke-linejoin="round">
+          <rect x="16" y="34" width="7" height="11" rx="2" fill="#d98aa0"/><rect x="36" y="34" width="7" height="11" rx="2" fill="#d98aa0"/>
+          <path d="M8 22 q-6 -2 -4 -7" fill="none" stroke-width="2.5"/>
+          <ellipse cx="29" cy="25" rx="21" ry="15" fill="#f1a3b6"/>
+          <path d="M34 12 L38 3 L44 13Z" fill="#e38ea3"/>
+          <ellipse cx="50" cy="26" rx="6.5" ry="5.5" fill="#f7bfcd"/>
+          <rect x="22" y="9.5" width="12" height="3.5" rx="1.5" fill="#241a3b" stroke-width="1"/>
+        </g>
+        <circle cx="48" cy="25" r="1.2" fill="#241a3b"/><circle cx="52" cy="25" r="1.2" fill="#241a3b"/>
+        <circle cx="41" cy="19" r="2" fill="#241a3b"/>
+        <path d="M14 20 q4 -6 10 -7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".55"/>
+      </svg>
+    </button>
+    <div class="piggy-mess" id="piggyMess" hidden></div>
   </section>
+
+  <!-- light that flickers over every scene (below the HUD and close-ups) -->
+  <div class="gloom" aria-hidden="true"></div>
 
   <!-- =====================================================
        HUD
@@ -362,11 +445,55 @@
   </div>
 
   <!-- =====================================================
+       CLOSE-UP: STICKY NOTE (keypad riddle)
+       ===================================================== -->
+  <div class="overlay" id="stickyView" aria-hidden="true">
+    <div class="sticky-note">
+      <span class="pin"></span>
+      <p id="stickyText"></p>
+    </div>
+    <p class="overlay-tip">Tap outside to step back</p>
+  </div>
+
+  <!-- =====================================================
        CLOSE-UP: BOOKSHELF
        ===================================================== -->
   <div class="overlay" id="shelfView" aria-hidden="true">
-    <div class="shelf-unit" id="shelfUnit"></div>
-    <p class="overlay-tip">Tap outside to step back</p>
+    <div class="shelf-unit" id="shelfUnit">
+      <svg class="shelf-web" viewBox="0 0 60 60" aria-hidden="true">
+        <g fill="none" stroke="#e4e0ee" stroke-width="1.2">
+          <path d="M60 0 L0 0 M60 0 L60 60 M60 0 L12 30 M60 0 L34 52"/>
+          <path d="M46 0 Q50 10 60 12 M30 0 Q38 22 60 26 M14 0 Q26 34 60 44"/>
+        </g>
+      </svg>
+    </div>
+    <p class="overlay-tip">Tap a book to take it out</p>
+  </div>
+
+  <!-- =====================================================
+       CLOSE-UP: AN OPEN BOOK
+       ===================================================== -->
+  <div class="overlay" id="bookView" aria-hidden="true">
+    <div class="open-book" id="openBook">
+      <div class="page page-l">
+        <h3 id="bookTitle"></h3>
+        <p class="by" id="bookBy"></p>
+      </div>
+      <div class="page page-r">
+        <p id="bookText"></p>
+      </div>
+      <button class="tucked-note" id="tuckedNote" aria-label="A folded note tucked between the pages">
+        <svg viewBox="0 0 60 70" aria-hidden="true">
+          <path d="M6 4 L54 2 L56 66 L4 68Z" fill="#fbf3dc" stroke="#241a3b" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M5 35 L55 33" stroke="#c9a265" stroke-width="2"/>
+          <path d="M5 35 L55 33 L56 66 L4 68Z" fill="#000" opacity=".06"/>
+          <g stroke="#b2321f" stroke-width="2.4" stroke-linecap="round" fill="none">
+            <path d="M13 13 q6 -3 12 0 t14 -1"/><path d="M13 21 q8 -3 16 0 t10 0"/><path d="M13 45 q6 -3 14 0"/><path d="M13 53 q8 -3 18 0 t8 0"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+    <p class="overlay-tip">Tap outside to put it back</p>
   </div>
 
   <!-- =====================================================
@@ -412,7 +539,7 @@
           <svg viewBox="0 0 110 130" aria-hidden="true">
             <rect x="3" y="3" width="104" height="124" rx="8" fill="#ffd23f" stroke="#241a3b" stroke-width="5"/>
             <rect x="10" y="10" width="90" height="22" rx="4" fill="#ff5ea8" stroke="#241a3b" stroke-width="3"/>
-            <text x="55" y="22" text-anchor="middle" dominant-baseline="central" font-family="Lilita One, sans-serif" font-size="13" fill="#fff">LUCKY VAULT</text>
+            <text x="55" y="22" text-anchor="middle" dominant-baseline="central" font-family="Lilita One, sans-serif" font-size="13" fill="#fff">GIFT BOX</text>
             <rect x="16" y="42" width="78" height="58" rx="6" fill="#b9c0cf" stroke="#241a3b" stroke-width="3"/>
             <g fill="#e6e9f0"><circle cx="30" cy="56" r="2"/><circle cx="72" cy="62" r="2"/><circle cx="48" cy="86" r="2"/><circle cx="84" cy="88" r="1.6"/></g>
             <text x="55" y="72" text-anchor="middle" dominant-baseline="central" font-family="Lilita One, sans-serif" font-size="11" fill="#7c8497">SCRATCH</text>
@@ -467,7 +594,7 @@
        ===================================================== -->
   <div class="overlay" id="ticketView" aria-hidden="true">
     <div class="ticket" id="ticket">
-      <div class="t-head">&#9733; LUCKY VAULT &#9733;</div>
+      <div class="t-head">&#9733; GIFT BOX &#9733;</div>
       <div class="t-sub">Instant scratch ticket &middot; No. 004173</div>
       <div class="scratch-area" id="scratchArea">
         <div class="scratch-prize"><span id="symbol"></span></div>
